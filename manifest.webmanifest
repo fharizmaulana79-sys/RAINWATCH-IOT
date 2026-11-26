@@ -1,0 +1,23 @@
+{
+  "name": "RAINWATCH IOT",
+  "short_name": "RAINWATCH",
+  "description": "Monitoring kondisi hujan dan ketinggian muka air berbasis IoT.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f8fd",
+  "theme_color": "#eff6ff",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

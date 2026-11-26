@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eff6ff">
+  <meta name="description" content="RAINWATCH IOT - Monitoring kondisi hujan dan ketinggian muka air.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+  <title>RAINWATCH IOT</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">🌧</div><div><b>RAINWATCH</b><small>IoT MONITORING</small></div></div>
+      <nav>
+        <a class="nav-link active" href="#overview">▦ <span>Dashboard</span></a>
+        <a class="nav-link" href="#history">◷ <span>Riwayat Data</span></a>
+        <a class="nav-link" href="#alerts">♧ <span>Peringatan</span></a>
+      </nav>
+      <div class="side-note"><div class="pulse"></div><span>Monitoring system</span><b id="side-status">Menunggu data</b></div>
+      <div class="sidebar-foot">RAINWATCH IOT <span>v1.0</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">ENVIRONMENTAL MONITORING</div><h1>Dashboard</h1><p>Pantau kondisi hujan dan muka air secara langsung.</p></div>
+        <div class="top-actions"><div class="connection"><i id="connection-dot"></i><span id="connection-text">Menghubungkan...</span></div><button id="install-btn" class="btn btn-light" hidden>＋ Pasang aplikasi</button><button id="refresh-btn" class="btn btn-primary">↻ <span>Perbarui</span></button></div>
+      </header>
+
+      <section id="overview">
+        <div class="section-heading"><div><h2>Ringkasan pemantauan</h2><p>Data terbaru dari perangkat ESP32</p></div><span class="updated" id="last-updated">Belum ada pembaruan</span></div>
+        <div class="metric-grid">
+          <article class="metric-card rain-card"><div class="metric-top"><span>KONDISI HUJAN</span><span class="metric-icon">☂</span></div><div class="metric-value" id="rain-status">--</div><div class="metric-caption" id="rain-caption">Menunggu pembacaan sensor</div><div class="meter"><span id="rain-meter"></span></div><div class="metric-foot"><span>Sensor FC-37</span><b id="rain-raw">Analog: --</b></div></article>
+          <article class="metric-card water-card"><div class="metric-top"><span>KETINGGIAN AIR</span><span class="metric-icon">≋</span></div><div class="metric-value"><span id="water-level">--</span><small>cm</small></div><div class="metric-caption" id="water-caption">Menunggu pembacaan sensor</div><div class="water-track"><span id="water-meter"></span></div><div class="metric-foot"><span>HC-SR04</span><b id="distance-raw">Jarak: -- cm</b></div></article>
+          <article class="metric-card device-card"><div class="metric-top"><span>STATUS PERANGKAT</span><span class="metric-icon">⌁</span></div><div class="metric-value compact" id="device-status">OFFLINE</div><div class="metric-caption">Koneksi ESP32 ke Blynk</div><div class="device-state"><i id="device-dot"></i><span id="device-caption">Belum terhubung</span></div><div class="metric-foot"><span>ESP32 DevKit V1</span><b id="digital-raw">Digital: --</b></div></article>
+        </div>
+      </section>
+
+      <section class="chart-section">
+        <div class="section-heading"><div><h2>Grafik pemantauan</h2><p>Perubahan pembacaan selama dashboard dibuka</p></div><span class="live-tag"><i></i> LIVE POLLING</span></div>
+        <div class="chart-grid">
+          <article class="panel chart-panel"><div class="panel-head"><div><h3>Ketinggian muka air</h3><span>Centimeter (cm)</span></div><span class="chart-badge blue">HC-SR04</span></div><canvas id="water-chart" height="180"></canvas></article>
+          <article class="panel chart-panel"><div class="panel-head"><div><h3>Intensitas pembacaan sensor hujan</h3><span>Nilai analog (ADC)</span></div><span class="chart-badge cyan">FC-37</span></div><canvas id="rain-chart" height="180"></canvas></article>
+        </div>
+      </section>
+
+      <section id="alerts" class="panel alert-panel">
+        <div class="panel-head"><div><h3>Pusat peringatan</h3><span>Status berdasarkan data yang diterima</span></div><span class="alert-count" id="alert-count">0 aktif</span></div>
+        <div id="alert-content" class="alert-content"><div class="empty-icon">✓</div><div><b>Belum ada peringatan</b><p>Peringatan akan muncul ketika perangkat mengirimkan status waspada.</p></div></div>
+        <div class="alert-actions"><button id="notify-btn" class="btn btn-light">Aktifkan notifikasi browser</button><span id="notify-status">Notifikasi browser belum diaktifkan</span></div>
+      </section>
+
+      <section id="history" class="panel history-panel">
+        <div class="panel-head"><div><h3>Riwayat data</h3><span>Catatan pembacaan yang tersimpan di browser ini</span></div><button id="export-btn" class="btn btn-light">↓ Ekspor CSV</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Hujan</th><th>Analog FC-37</th><th>Jarak</th><th>Tinggi air</th><th>Status</th></tr></thead><tbody id="history-body"><tr><td colspan="6" class="empty-row">Belum ada data. Menunggu perangkat mengirimkan pembacaan.</td></tr></tbody></table></div>
+        <p class="history-note">Riwayat versi awal disimpan secara lokal pada browser/perangkat ini. Riwayat tidak otomatis tersinkron antar-HP dan laptop.</p>
+      </section>
+      <footer>© 2026 RAINWATCH IOT <span>Smart Environmental Monitoring</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/config.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
